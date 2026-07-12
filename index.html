@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#6d5ae6" />
+  <title>AIOffice · AI 智能创作平台</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+</head>
+<body>
+<div class="portal">
+
+  <!-- ============ 左侧导航 ============ -->
+  <aside class="side-nav" id="sideNav">
+    <div class="side-brand">
+      <span class="logo" data-icon="sparkle"></span>
+      <div><b>AIOffice</b><span>AI 智能创作平台</span></div>
+    </div>
+
+    <a class="nav-create" href="create.html"><span data-icon="plus"></span>AI 新建</a>
+
+    <nav class="nav-group">
+      <button class="nav-item" data-view="home"><span data-icon="home"></span>首页</button>
+      <button class="nav-item" data-view="recent"><span data-icon="folder"></span>我的内容</button>
+      <button class="nav-item" data-view="templates"><span data-icon="template"></span>模板中心</button>
+    </nav>
+
+    <div class="nav-group">
+      <div class="nav-label">创作应用</div>
+      <button class="nav-item" data-view="slides"><span class="nav-dot" style="background:var(--c-slides)" data-icon="slides"></span>AI 演示</button>
+      <button class="nav-item" data-view="docs"><span class="nav-dot" style="background:var(--c-docs)" data-icon="docs"></span>AI 文档</button>
+      <button class="nav-item" data-view="sheets"><span class="nav-dot" style="background:var(--c-sheets)" data-icon="sheets"></span>AI 表格</button>
+      <button class="nav-item" data-view="sites"><span class="nav-dot" style="background:var(--c-sites)" data-icon="sites"></span>AI 网站</button>
+    </div>
+
+    <div class="side-foot">
+      <button class="nav-item"><span data-icon="settings"></span>设置</button>
+    </div>
+  </aside>
+  <div class="scrim" id="navScrim"></div>
+
+  <!-- ============ 主区域 ============ -->
+  <div class="portal-main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" data-icon="menu" aria-label="打开菜单"></button>
+      <div class="search-box">
+        <span data-icon="search" data-icon-class="icon-sm"></span>
+        <input id="globalSearch" type="search" placeholder="搜索文件、模板…" />
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-theme-toggle aria-label="切换主题"></button>
+        <span class="avatar" title="宇文">宇</span>
+      </div>
+    </header>
+
+    <main class="views">
+
+      <!-- ======== 视图：首页 ======== -->
+      <section class="view" data-view="home">
+        <div class="hero-ai">
+          <h1>今天想创作点什么？<em>让 AI 帮你开始</em></h1>
+          <p class="sub">一句话生成演示文稿、文档、表格或网站，再用编辑器精修。</p>
+          <div class="hero-types" id="heroTypes"></div>
+          <div class="prompt-bar">
+            <textarea id="heroPrompt" rows="1" placeholder="描述你的想法，例如：为新能源汽车品牌做一份融资路演 PPT…"></textarea>
+            <button class="btn btn-primary btn-lg" id="heroGo"><span data-icon="sparkle"></span>开始生成</button>
+          </div>
+          <div class="hero-examples" id="heroExamples"></div>
+        </div>
+
+        <div class="section-head"><h2>快速创建</h2></div>
+        <div class="app-cards" id="appCards"></div>
+
+        <div class="section-head">
+          <h2>推荐模板</h2><span class="spacer"></span>
+          <button class="link-btn" data-goto="templates">查看全部<span data-icon="chevR" data-icon-class="icon-sm"></span></button>
+        </div>
+        <div class="tpl-scroller" id="homeTpls"></div>
+
+        <div class="section-head">
+          <h2>最近使用</h2><span class="spacer"></span>
+          <button class="link-btn" data-goto="recent">我的内容<span data-icon="chevR" data-icon-class="icon-sm"></span></button>
+        </div>
+        <div class="file-table" id="homeRecents"></div>
+      </section>
+
+      <!-- ======== 视图：我的内容 ======== -->
+      <section class="view" data-view="recent">
+        <div class="section-head" style="margin-top:6px"><h2 style="font-size:21px">我的内容</h2></div>
+        <div class="recent-toolbar">
+          <div class="filter-chips" id="recentFilter"></div>
+          <span class="spacer" style="flex:1"></span>
+          <button class="icon-btn" id="viewList" title="列表视图" data-icon="list"></button>
+          <button class="icon-btn" id="viewGrid" title="网格视图" data-icon="grid"></button>
+        </div>
+        <div style="height:14px"></div>
+        <div id="recentContainer"></div>
+      </section>
+
+      <!-- ======== 视图：模板中心 ======== -->
+      <section class="view" data-view="templates">
+        <div class="section-head" style="margin-top:6px"><h2 style="font-size:21px">模板中心</h2></div>
+        <div class="tpl-filter-bar">
+          <div class="filter-chips" id="tplTypeFilter"></div>
+          <span class="spacer"></span>
+          <select class="select" id="tplCatFilter" style="height:34px;font-size:13px"></select>
+        </div>
+        <div class="tpl-grid" id="tplGrid"></div>
+      </section>
+
+      <!-- ======== 视图：四个应用专页（JS 生成） ======== -->
+      <section class="view" data-view="slides"></section>
+      <section class="view" data-view="docs"></section>
+      <section class="view" data-view="sheets"></section>
+      <section class="view" data-view="sites"></section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 移动端底部标签栏 -->
+<nav class="tabbar" id="tabbar">
+  <button data-view="home"><span data-icon="home"></span>首页</button>
+  <button data-view="templates"><span data-icon="template"></span>模板</button>
+  <button class="tab-fab" onclick="location.href='create.html'" aria-label="AI 新建"><i data-icon="plus"></i></button>
+  <button data-view="recent"><span data-icon="folder"></span>我的</button>
+  <button data-view="slides" data-tab-apps><span data-icon="grid"></span>应用</button>
+</nav>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

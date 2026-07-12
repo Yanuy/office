@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#6d5ae6" />
+  <title>编辑器 · AIOffice</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/editor.css" />
+</head>
+<body>
+<div class="editor">
+
+  <!-- ============ 顶栏（无 ribbon，仅标题与协作） ============ -->
+  <header class="ed-top">
+    <button class="icon-btn" onclick="history.length > 1 ? history.back() : location.href='index.html'" data-icon="back" aria-label="返回"></button>
+    <span class="app-dot" id="edAppDot" style="width:30px;height:30px"></span>
+    <div class="ed-title-wrap">
+      <span class="ed-title" id="edTitle" contenteditable="true" spellcheck="false">未命名文件</span>
+      <span class="ed-saved"><span data-icon="check"></span><span>已自动保存</span></span>
+    </div>
+    <span class="spacer"></span>
+    <div class="ed-top-actions">
+      <button class="icon-btn" title="撤销" data-icon="undo" onclick="AIO.toast('撤销','undo')"></button>
+      <button class="icon-btn" title="重做" data-icon="redo" onclick="AIO.toast('重做','redo')"></button>
+      <div class="avatar-stack" title="正在协作">
+        <span class="avatar">宇</span>
+        <span class="avatar" style="background:linear-gradient(135deg,#4e9cff,#38c6d9)">林</span>
+        <span class="avatar" style="background:linear-gradient(135deg,#8bc34a,#2e9e5b)">苏</span>
+      </div>
+      <button class="icon-btn" title="演示 / 预览" data-icon="play" onclick="AIO.toast('预览即将上线','play')"></button>
+      <button class="btn btn-primary btn-share"><span data-icon="share"></span><span>分享</span></button>
+    </div>
+  </header>
+
+  <!-- ============ 主体三栏 ============ -->
+  <div class="ed-body">
+
+    <!-- 左侧：大纲 / 缩略图 -->
+    <aside class="panel panel-left" id="panelLeft">
+      <div class="panel-header-m">导航<button class="icon-btn" data-close-panel data-icon="close"></button></div>
+      <div class="panel-tabs" id="leftTabs">
+        <button class="panel-tab active" data-ltab="outline"><span data-icon="outline"></span>大纲</button>
+        <button class="panel-tab" data-ltab="pages" id="pagesTabBtn"><span data-icon="layers"></span>页面</button>
+      </div>
+      <div class="panel-views">
+        <div class="panel-view active" data-lview="outline"><div class="panel-scroll" id="outlineTree"></div></div>
+        <div class="panel-view" data-lview="pages"><div class="panel-scroll" id="pageList"></div></div>
+      </div>
+    </aside>
+
+    <!-- 中央画布 -->
+    <main class="stage" id="stage">
+      <div class="stage-scroll" id="stageScroll"><div class="stage-center" id="stageCenter"></div></div>
+      <div class="stage-foot">
+        <span id="stageInfo"></span>
+        <span class="spacer"></span>
+        <div class="zoom-ctl">
+          <span data-icon="search" data-icon-class="icon-sm"></span>
+          <input type="range" id="zoomRange" min="50" max="150" value="100" />
+          <span class="zv" id="zoomVal">100%</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- 右侧：AI / 属性 / 设计 -->
+    <aside class="panel panel-right" id="panelRight">
+      <div class="panel-header-m">面板<button class="icon-btn" data-close-panel data-icon="close"></button></div>
+      <div class="panel-tabs" id="rightTabs">
+        <button class="panel-tab active" data-rtab="ai"><span data-icon="sparkle"></span>AI 助手</button>
+        <button class="panel-tab" data-rtab="props"><span data-icon="settings"></span>属性</button>
+        <button class="panel-tab" data-rtab="design"><span data-icon="palette"></span>设计</button>
+      </div>
+      <div class="panel-views">
+
+        <!-- AI 助手 -->
+        <div class="panel-view active" data-rview="ai">
+          <div class="ai-chat">
+            <div class="ai-msgs" id="aiMsgs"></div>
+            <div class="ai-suggests" id="aiSuggests"></div>
+            <div class="ai-input-wrap">
+              <div class="ai-input">
+                <textarea id="aiInput" rows="1" placeholder="让 AI 帮你修改、润色、生成…"></textarea>
+                <button class="ai-send" id="aiSend" data-icon="send" aria-label="发送"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 属性 -->
+        <div class="panel-view" data-rview="props">
+          <div class="panel-scroll" id="propsBody"></div>
+        </div>
+
+        <!-- 设计 -->
+        <div class="panel-view" data-rview="design">
+          <div class="panel-scroll" id="designBody"></div>
+        </div>
+
+      </div>
+    </aside>
+    <div class="scrim" id="edScrim"></div>
+  </div>
+
+  <!-- 移动端底部工具栏 -->
+  <nav class="ed-mobilebar">
+    <button data-mopen="left"><span data-icon="outline"></span>导航</button>
+    <button data-mopen="ai"><span data-icon="sparkle"></span>AI</button>
+    <button data-mopen="props"><span data-icon="settings"></span>属性</button>
+    <button data-mopen="design"><span data-icon="palette"></span>设计</button>
+  </nav>
+</div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/editor.js"></script>
+</body>
+</html>

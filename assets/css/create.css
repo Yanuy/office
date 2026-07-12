@@ -1,0 +1,199 @@
+/* ============================================================
+   AIOffice — create.css  AI 创建向导（描述 → 大纲 → 模板 → 生成）
+   ============================================================ */
+
+.wizard-page { min-height: 100vh; display: flex; flex-direction: column; }
+
+.wizard-top {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--topbar-h); display: flex; align-items: center; gap: 10px; padding: 0 18px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+}
+.wizard-top .w-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+
+/* ---------- 步骤条 ---------- */
+.stepper { display: flex; align-items: center; gap: 0; margin: 0 auto; }
+.step { display: flex; align-items: center; gap: 8px; color: var(--text-3); font-size: 13px; font-weight: 600; }
+.step i {
+  width: 26px; height: 26px; border-radius: 50%; font-style: normal; font-size: 12.5px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line-2); background: var(--surface); transition: all .2s;
+}
+.step.active { color: var(--text); }
+.step.active i { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 0 0 4px rgba(109, 90, 230, .18); }
+.step.done { color: var(--text-2); }
+.step.done i { background: var(--c-sheets); border-color: var(--c-sheets); color: #fff; }
+.step-line { width: 44px; height: 1.5px; background: var(--line-2); margin: 0 12px; }
+.step-line.done { background: var(--c-sheets); }
+
+.wizard-body { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 30px 24px 130px; }
+.wstep { display: none; }
+.wstep.active { display: block; animation: fadeUp .3s var(--easing) both; }
+.wstep-head { text-align: center; margin-bottom: 26px; }
+.wstep-head h1 { font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; letter-spacing: -.3px; }
+.wstep-head p { color: var(--text-2); margin-top: 6px; }
+
+/* ---------- Step 1 描述 ---------- */
+.type-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.type-pick {
+  display: flex; flex-direction: column; align-items: center; gap: 9px;
+  padding: 18px 10px 15px; border-radius: var(--r-md);
+  border: 1.5px solid var(--line); background: var(--surface);
+  font-weight: 600; font-size: 13.5px; color: var(--text-2);
+  transition: all .16s; position: relative;
+}
+.type-pick:hover { border-color: var(--text-3); transform: translateY(-2px); box-shadow: var(--shadow-1); }
+.type-pick.active { border-color: var(--pc); color: var(--text); box-shadow: 0 0 0 2.5px var(--pc), var(--shadow-1); }
+.type-pick.active::after {
+  content: "✓"; position: absolute; top: 7px; right: 7px; width: 19px; height: 19px;
+  background: var(--pc); color: #fff; border-radius: 50%; font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.prompt-panel {
+  background: var(--surface); border: 1.5px solid var(--line-2); border-radius: var(--r-lg);
+  padding: 18px; box-shadow: var(--shadow-1); transition: border-color .15s, box-shadow .15s;
+}
+.prompt-panel:focus-within { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(109, 90, 230, .12); }
+.prompt-panel textarea {
+  width: 100%; min-height: 128px; border: 0; background: none; outline: none; resize: vertical;
+  font-size: 15px; line-height: 1.65;
+}
+.prompt-opts { display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 8px; }
+.opt-field { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+.opt-field .select { height: 34px; font-size: 13px; border-radius: 8px; }
+.prompt-opts .count { margin-left: auto; font-size: 12px; color: var(--text-3); align-self: center; }
+
+.examples-block { margin-top: 18px; }
+.examples-block h4 { font-size: 12.5px; color: var(--text-3); font-weight: 600; margin-bottom: 9px; }
+.examples-block .ex-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.examples-block .ex {
+  font-size: 12.5px; color: var(--text-2); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  transition: all .15s;
+}
+.examples-block .ex:hover { border-color: var(--brand); color: var(--brand); }
+
+/* ---------- Step 2 大纲 ---------- */
+.outline-toolbar { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; flex-wrap: wrap; }
+.outline-toolbar .meta { font-size: 13px; color: var(--text-3); }
+.outline-toolbar .spacer { flex: 1; }
+
+.outline-list { display: flex; flex-direction: column; gap: 10px; }
+.ol-item {
+  display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 13px 12px 13px 6px;
+  transition: box-shadow .15s, border-color .15s, opacity .2s, transform .2s;
+  animation: pop .25s var(--easing) both;
+}
+.ol-item:hover { border-color: var(--line-2); box-shadow: var(--shadow-1); }
+.ol-item.dragging { opacity: .45; }
+.ol-item.drag-over { border-color: var(--brand); box-shadow: 0 -2.5px 0 0 var(--brand); }
+.ol-grip { display: flex; align-items: center; color: var(--text-3); cursor: grab; padding: 0 4px; touch-action: none; }
+.ol-grip:active { cursor: grabbing; }
+.ol-index {
+  width: 26px; height: 26px; border-radius: 8px; flex: none; margin: 2px 8px 0 2px;
+  background: var(--surface-3); color: var(--text-2); font-size: 12.5px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.ol-main { flex: 1; min-width: 0; }
+.ol-title {
+  font-weight: 700; font-size: 14.5px; outline: none; border-radius: 6px; padding: 2px 6px; margin-left: -6px;
+}
+.ol-title:hover { background: var(--surface-2); }
+.ol-title:focus { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--brand); }
+.ol-points { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+.ol-point {
+  display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--text-2);
+  border-radius: 6px; padding: 2px 6px; margin-left: -6px; outline: none;
+}
+.ol-point::before { content: "•"; color: var(--text-3); flex: none; }
+.ol-point:hover { background: var(--surface-2); }
+.ol-point:focus { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--brand); }
+.ol-add-point { align-self: flex-start; font-size: 12.5px; color: var(--text-3); padding: 3px 6px; margin-left: -6px; border-radius: 6px; display: inline-flex; gap: 5px; align-items: center; }
+.ol-add-point:hover { color: var(--brand); background: var(--surface-2); }
+.ol-actions { display: flex; flex-direction: column; gap: 2px; }
+.ol-actions .icon-btn { width: 30px; height: 30px; }
+.ol-actions .icon-btn .icon { width: 15px; height: 15px; }
+
+.ol-append {
+  margin-top: 12px; width: 100%; height: 46px; border-radius: var(--r-md);
+  border: 1.5px dashed var(--line-2); color: var(--text-3); font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all .15s;
+}
+.ol-append:hover { border-color: var(--brand); color: var(--brand); background: rgba(109, 90, 230, .05); }
+
+/* AI 骨架加载 */
+.skeleton-list { display: flex; flex-direction: column; gap: 10px; }
+.skeleton {
+  height: 84px; border-radius: var(--r-md);
+  background: linear-gradient(100deg, var(--surface) 40%, var(--surface-3) 50%, var(--surface) 60%);
+  background-size: 200% 100%; animation: shimmer 1.3s infinite linear;
+  border: 1px solid var(--line);
+}
+.gen-hint { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text-2); font-size: 13.5px; padding: 18px 0; }
+.gen-hint .spinner { width: 18px; height: 18px; border: 2.5px solid var(--line-2); border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; }
+
+/* ---------- Step 3 模板 ---------- */
+.tpl-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 15px; }
+.scheme-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 8px; }
+.scheme-row h4 { font-size: 13px; color: var(--text-2); font-weight: 600; margin-right: 4px; }
+.scheme {
+  width: 58px; height: 34px; border-radius: 9px; border: 2px solid transparent; cursor: pointer;
+  display: flex; overflow: hidden; box-shadow: var(--shadow-1); transition: transform .13s, border-color .13s;
+}
+.scheme:hover { transform: translateY(-2px); }
+.scheme.active { border-color: var(--text); }
+.scheme i { flex: 1; }
+
+/* ---------- Step 4 生成 ---------- */
+.gen-stage { text-align: center; padding: 30px 0 10px; }
+.gen-visual {
+  width: min(430px, 88%); margin: 0 auto 26px; aspect-ratio: 16/10;
+  border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface);
+  box-shadow: var(--shadow-2); position: relative; overflow: hidden;
+}
+.gen-visual .gv-bar { position: absolute; left: 10%; border-radius: 99px; background: var(--surface-3); animation: pulse 1.6s infinite; }
+.gen-visual .gv-glow {
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 42%, rgba(124, 92, 255, .14) 50%, transparent 58%);
+  background-size: 200% 100%; animation: shimmer 1.8s infinite linear;
+}
+.gen-progress { width: min(430px, 88%); margin: 0 auto 12px; height: 7px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.gen-progress i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--brand-grad); transition: width .5s var(--easing); }
+.gen-status { color: var(--text-2); font-size: 13.5px; min-height: 22px; }
+.gen-done-icon {
+  width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%;
+  background: var(--brand-grad); color: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 26px rgba(109, 90, 230, .4); animation: pop .4s var(--easing) both;
+}
+.gen-actions { display: flex; gap: 10px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+.gen-note {
+  margin: 26px auto 0; max-width: 460px; font-size: 12.5px; color: var(--text-3);
+  background: var(--surface-2); border: 1px dashed var(--line-2); border-radius: 10px; padding: 10px 16px;
+}
+
+/* ---------- 底部操作条 ---------- */
+.wizard-foot {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px max(24px, calc((100vw - 980px) / 2 + 24px)) calc(13px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(12px); border-top: 1px solid var(--line);
+}
+.wizard-foot .spacer { flex: 1; }
+.wizard-foot .foot-hint { font-size: 12.5px; color: var(--text-3); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 760px) {
+  .stepper .step span { display: none; }
+  .step-line { width: 22px; margin: 0 8px; }
+  .type-picker { grid-template-columns: repeat(2, 1fr); }
+  .wizard-body { padding: 22px 16px 130px; }
+  .ol-actions { flex-direction: row; }
+  .ol-item { flex-wrap: wrap; }
+  .ol-actions { width: 100%; justify-content: flex-end; }
+  .wizard-foot .foot-hint { display: none; }
+}
